@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Task Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="titlebar" class="pywebview-drag-region">
+    <div class="tb-left pywebview-drag-region">
+      <span class="appicon" id="tbIcon"></span>
+      <span class="tb-title" data-t="appTitle"></span>
+    </div>
+    <div class="tb-search">
+      <div class="search-box">
+        <span class="ic" data-icon="search"></span>
+        <input id="search" type="text" spellcheck="false" autocomplete="off">
+      </div>
+    </div>
+    <div class="tb-fill pywebview-drag-region"></div>
+    <div class="caption">
+      <button class="cap" id="capMin" data-icon="capMin"></button>
+      <button class="cap" id="capMax" data-icon="capMax"></button>
+      <button class="cap close" id="capClose" data-icon="capClose"></button>
+    </div>
+  </header>
+  <div id="body">
+    <nav id="nav">
+      <button class="nav-item hamburger" id="navToggle"><span class="ic" data-icon="menu"></span></button>
+      <div class="nav-list" id="navList"></div>
+      <div class="nav-spacer"></div>
+      <div class="nav-list" id="navFooter"></div>
+    </nav>
+    <main id="content">
+      <div class="page-header">
+        <h1 id="pageTitle"></h1>
+        <div class="commandbar" id="commandbar"></div>
+      </div>
+      <div id="page"></div>
+    </main>
+  </div>
+</div>
+<div id="overlay-root"></div>
+<script src="i18n.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

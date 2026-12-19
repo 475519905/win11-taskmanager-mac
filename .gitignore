@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Swift build output
+swift/.build/
+swift/.swiftpm/
+任务管理器.app/
+
+# Microsoft fonts are not redistributable – copy them locally into fonts/
+fonts/*
+!fonts/.gitkeep
+
+.DS_Store
