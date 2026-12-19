@@ -211,11 +211,11 @@ struct PerfDetail: View {
                 GridRow { engine(t("engDevice"), "\(g.util)%", h.gpu); engine(t("engRenderer"), "\(g.renderer)%", h.gpuR) }
                 GridRow { engine(t("engTiler"), "\(g.tiler)%", h.gpuT); engine(t("engFreq"), freq, h.gpuF) }
             }.frame(maxHeight: .infinity)
-            ChartLabels(l: t("sharedMemUsage"), r: Fmt.gb(g.alloc)).padding(.top, 12).padding(.bottom, 4)
+            ChartLabels(l: t("sharedMemUsage"), r: Fmt.gb(st.memTotal)).padding(.top, 12).padding(.bottom, 4)
             LineChart(series: [h.gpuM], color: pal.gpu, rows: 4, tick: tick).frame(height: 64)
             stats {
                 FlowStats(items: [(t("utilization"), "\(g.util)%"), (t("gpuFreq"), freq), (t("gpuPower"), g.power.map { String(format: "%.2f W", $0) } ?? "—"),
-                                  (t("gpuActive"), g.active.map { "\(Int($0.rounded()))%" } ?? "—"), (t("sharedGpuMem"), "\(Fmt.g1(g.mem))/\(Fmt.g1(g.alloc)) GB")], perRow: 3)
+                                  (t("gpuActive"), g.active.map { "\(Int($0.rounded()))%" } ?? "—"), (t("sharedGpuMem"), "\(Fmt.g1(g.mem))/\(Fmt.g1(st.memTotal)) GB")], perRow: 3)
             } kv: {
                 [(t("gpuCores"), st.gpuCores.map { "\($0)" } ?? "—"), (t("maxFreq"), fmax.map { "\(Int($0.rounded())) MHz" } ?? "—"),
                  (t("metal"), st.metal.isEmpty ? "—" : st.metal), (t("driver"), st.gpuDriver.isEmpty ? "—" : st.gpuDriver),

@@ -152,7 +152,7 @@ final class Store: ObservableObject {
                 History.push(&h.gpu, Double(s.gpu.util)); History.push(&h.gpuR, Double(s.gpu.renderer)); History.push(&h.gpuT, Double(s.gpu.tiler))
                 let fmax = self.sampler.report?.gpuFreqs.last ?? 0
                 History.push(&h.gpuF, (s.gpu.freq ?? 0) > 0 && fmax > 0 ? s.gpu.freq! / fmax * 100 : 0)
-                History.push(&h.gpuM, s.gpu.alloc > 0 ? Double(s.gpu.mem) / Double(s.gpu.alloc) * 100 : 0)
+                History.push(&h.gpuM, self.stat.memTotal > 0 ? Double(s.gpu.mem) / Double(self.stat.memTotal) * 100 : 0)
                 h.percpu.append(s.percpu); if h.percpu.count > History.n { h.percpu.removeFirst() }
                 for n in s.nets { var e = h.net[n.nic] ?? ([], []); History.push(&e.s, n.sent); History.push(&e.r, n.recv); h.net[n.nic] = e }
                 self.hist = h

@@ -2,10 +2,19 @@
 
 Windows 11 任务管理器的界面复刻（Fluent Design：Mica 底色、导航栏、命令栏、热力列、性能曲线、右键菜单、对话框、浅色/深色、中/英文），数据全部来自本机 macOS。
 
+## 截图
+
+| CPU（深色） | 内存（浅色） |
+|---|---|
+| ![CPU](docs/screenshots/cpu.png) | ![内存](docs/screenshots/mem.png) |
+| **GPU（深色）** | **磁盘（浅色）** |
+| ![GPU](docs/screenshots/gpu.png) | ![磁盘](docs/screenshots/disk.png) |
+
+截图使用系统字体（苹方）；放入 Segoe UI Variable 后与 Win11 字体一致，见下方“字体”。
+
 ## 运行
 
-- 双击 `任务管理器.app`（原生 Swift 版，SwiftUI + AppKit，无需 Python）
-- 重新编译：`swift/build-app.sh`（需要 Xcode 命令行工具；生成到项目根目录的 `任务管理器.app`）
+- 原生 Swift 版（SwiftUI + AppKit，无需 Python，macOS 14+）：运行 `swift/build-app.sh`（需要 Xcode 或命令行工具），会在项目根目录生成 `任务管理器.app`，双击打开
 - 旧的 Python/pywebview 版仍保留：`任务管理器 (Python).app` 或 `./run.sh`（`./run.sh --serve` 可在浏览器里看）
 
 ### 源码结构（swift/Sources/TaskManager）
@@ -49,3 +58,7 @@ Segoe UI Variable 是微软的字体，不能随项目分发。从一台已授�
 - 效率模式 = `nice 19`；macOS 上普通用户无法把优先级调回去。
 - Apple Silicon 不公开 CPU 主频（显示 "—"）；内存速度按 Apple 公布的规格表显示（`app.py` 里的 `MEM_SPEC`，没收录的芯片显示 "—"）。
 - 图标是手绘的 Fluent 风格 SVG（Segoe Fluent Icons 同样不可分发）。
+
+## 许可证
+
+[MIT](LICENSE)。Segoe UI Variable / 微软雅黑等微软字体不包含在本项目中，需自行从已授权的 Windows 复制。
