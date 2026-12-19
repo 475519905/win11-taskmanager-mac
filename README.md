@@ -12,9 +12,20 @@ Windows 11 任务管理器的界面复刻（Fluent Design：Mica 底色、导航
 
 截图使用系统字体（苹方）；放入 Segoe UI Variable 后与 Win11 字体一致，见下方“字体”。
 
-## 运行
+## 下载
 
-- 原生 Swift 版（SwiftUI + AppKit，无需 Python，macOS 14+）：运行 `swift/build-app.sh`（需要 Xcode 或命令行工具），会在项目根目录生成 `任务管理器.app`，双击打开
+到 [Releases](https://github.com/475519905/win11-taskmanager-mac/releases/latest) 下载 `TaskManager-Win11-macOS-*.zip`，解压后把 `任务管理器.app` 拖进“应用程序”。
+支持 macOS 14 及以上，Apple Silicon 和 Intel 通用（GPU/CPU 实时频率和 GPU 功耗只在 Apple Silicon 上有）。
+
+应用没有经过 Apple 公证，第一次打开会被拦截：右键 → 打开，或者在“系统设置 → 隐私与安全性”里点“仍要打开”。也可以在终端执行：
+
+```bash
+xattr -dr com.apple.quarantine /Applications/任务管理器.app
+```
+
+## 运行（从源码）
+
+- 原生 Swift 版（SwiftUI + AppKit，无需 Python，macOS 14+）：运行 `swift/build-app.sh`（需要 Xcode 或命令行工具），会在项目根目录生成 `任务管理器.app`，双击打开（`--universal` 生成 Apple Silicon + Intel 通用版）
 - 旧的 Python/pywebview 版仍保留：`任务管理器 (Python).app` 或 `./run.sh`（`./run.sh --serve` 可在浏览器里看）
 
 ### 源码结构（swift/Sources/TaskManager）

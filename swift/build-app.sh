@@ -1,14 +1,25 @@
 #!/bin/zsh
 # Build the native Swift Task Manager and assemble 任务管理器.app in the project root.
+#   ./build-app.sh              native architecture only
+#   ./build-app.sh --universal  Apple Silicon + Intel (used for GitHub releases)
 set -e
 cd "$(dirname "$0")"
 export DEVELOPER_DIR=${DEVELOPER_DIR:-/Library/Developer/CommandLineTools}
-swift build -c release
+if [ "$1" != "--universal" ]; then
+  swift build -c release
+  BIN=.build/release/TaskManager
+else
+  swift build -c release --scratch-path .build/arm64 --triple arm64-apple-macosx14.0
+  swift build -c release --scratch-path .build/x86_64 --triple x86_64-apple-macosx14.0
+  lipo -create -output .build/TaskManager-universal \
+    .build/arm64/release/TaskManager .build/x86_64/release/TaskManager
+  BIN=.build/TaskManager-universal
+fi
 ROOT="$(cd .. && pwd)"
 APP="$ROOT/任务管理器.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/Fonts"
-cp .build/release/TaskManager "$APP/Contents/MacOS/TaskManager"
+cp "$BIN" "$APP/Contents/MacOS/TaskManager"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 # Optional Windows fonts (Segoe UI Variable etc.) copied by the user into ../fonts
 if [ -d "$ROOT/fonts" ]; then find "$ROOT/fonts" -maxdepth 1 \( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.ttc' \) -exec cp {} "$APP/Contents/Resources/Fonts/" \; ; fi
@@ -22,8 +33,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleExecutable</key><string>TaskManager</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>2.0</string>
-  <key>CFBundleVersion</key><string>2</string>
+  <key>CFBundleShortVersionString</key><string>1.0.0</string>
+  <key>CFBundleVersion</key><string>1</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
